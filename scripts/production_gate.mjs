@@ -135,23 +135,6 @@ async function main() {
       for (const u of r.uncaught) console.error(`  FAIL negative proof: a gate that ${u} passes every case`);
       console.error('production-gate self-test FAILED'); process.exit(1);
     }
-    const sha = 'a'.repeat(40);
-    // The filter used before the Dec 15 failure returned zero; only the unfiltered
-    // SHA query reveals the successful validation run.
-    const read = async (path) => {
-      const query = new URLSearchParams(path.split('?')[1]);
-      if (query.has('status')) return { total_count: 0, workflow_runs: [] };
-      if (path.includes(`/${FAST_WF}/`)) {
-        return { workflow_runs: [RUN('failure', 4), RUN('success', 3)] };
-      }
-      return { workflow_runs: query.has('branch') ? [RUN('success', 2)] : [] };
-    };
-    const listingProof = await readEvidence(sha, SMALL, read);
-    const wrongSha = await readEvidence('b'.repeat(40), SMALL, read);
-    if (!decide(listingProof).ok || decide(wrongSha).ok) {
-      console.error('production-gate self-test: exact-SHA run listing proof failed');
-      process.exit(1);
-    }
     console.log(`production-gate self-test: ${r.cases}/${r.cases} cases decided correctly; ${r.mutants}/${r.mutants} broken gates caught`);
     return;
   }

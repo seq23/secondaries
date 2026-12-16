@@ -23,7 +23,7 @@
 //   node scripts/validate_workflows.mjs            # the real files
 //   node scripts/validate_workflows.mjs --self-test
 import fs from 'node:fs';
-import { selfTest as gateSelfTest } from './production_gate.mjs';
+import { decide, readEvidence, selfTest as gateSelfTest } from './production_gate.mjs';
 
 const DIR = '.github/workflows';
 const GATE = 'scripts/production_gate.mjs';
@@ -127,6 +127,23 @@ if (process.argv.includes('--self-test')) {
     if (!ok) { wrong++; console.error(`  FAIL ${name}: ${e.length} error(s) ${e.join(' | ')}`); }
   }
   if (wrong) { console.error(`validate:workflows self-test: ${wrong} case(s) wrong`); process.exit(1); }
+  // The status-filtered index omitted the successful Dec 15 validation run.
+  const sha = 'a'.repeat(40);
+  const run = (conclusion) => ({ head_sha: sha, status: 'completed', conclusion });
+  const listRuns = async (path) => {
+    const query = new URLSearchParams(path.split('?')[1]);
+    if (query.has('status')) return { total_count: 0, workflow_runs: [] };
+    if (path.includes('/validate.yml/')) return { workflow_runs: [run('failure'), run('success')] };
+    return { workflow_runs: query.has('branch') ? [run('success')] : [] };
+  };
+  const reason = 'small change validated on the target SHA';
+  const match = decide(await readEvidence(sha, reason, listRuns));
+  const mismatch = decide(await readEvidence('b'.repeat(40), reason, listRuns));
+  if (!match.ok || mismatch.ok) {
+    console.error('validate:workflows self-test: exact-SHA run listing proof failed');
+    process.exit(1);
+  }
+  console.log('validate:workflows self-test: exact-SHA run listing proof passed');
   console.log(`validate:workflows self-test: ${cases.length}/${cases.length} fixtures detected correctly`);
   process.exit(0);
 }
