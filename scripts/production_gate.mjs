@@ -37,6 +37,28 @@ export function lastVerdict(runs) {
   return v ? { conclusion: String(v.conclusion), id: v.id, sha: v.head_sha } : { conclusion: 'none' };
 }
 
+// GitHub's status-filtered index can omit a completed success returned by the workflow's
+// SHA-filtered list. Require a matching completed run from the actual records.
+export async function readEvidence(sha, reason, read = api) {
+  const runs = async (workflow, query) => {
+    const result = await read(`actions/workflows/${workflow}/runs?${query}&per_page=100`);
+    if (!Array.isArray(result.workflow_runs)) throw new Error(`${workflow} returned no run list`);
+    return result.workflow_runs;
+  };
+  const passed = async (workflow) => (await runs(workflow, `head_sha=${sha}`))
+    .some((run) => run.head_sha === sha && run.status === 'completed' && run.conclusion === 'success');
+  const e2eGreenOnSha = await passed(E2E_WF);
+  const input = { e2eGreenOnSha, reason, fastGreenOnSha: undefined, last: null };
+  if (!e2eGreenOnSha && reason.trim()) {
+    input.fastGreenOnSha = await passed(FAST_WF);
+    const history = await runs(E2E_WF, 'branch=main');
+    const verdict = lastVerdict(history);
+    // A full page of non-verdicts does not establish that there has never been a verdict.
+    input.last = verdict.conclusion === 'none' && history.length === 100 ? null : verdict;
+  }
+  return input;
+}
+
 // Pure. e2eGreenOnSha / fastGreenOnSha are booleans read from the API (anything else = unread);
 // last is lastVerdict()'s answer (null = unread); reason is the caller's small-change verdict.
 export function decide({ e2eGreenOnSha, reason, fastGreenOnSha, last }) {
@@ -121,12 +143,7 @@ async function main() {
   if (!/^[0-9a-f]{40}$/.test(sha) || !process.env.GITHUB_REPOSITORY) { console.error('PRODUCTION GATE: REFUSED — SHA (40 hex) and GITHUB_REPOSITORY are required'); process.exit(1); }
   let input;
   try {
-    const e2eGreenOnSha = (await api(`actions/workflows/${E2E_WF}/runs?head_sha=${sha}&status=success&per_page=1`)).total_count >= 1;
-    input = { e2eGreenOnSha, reason, fastGreenOnSha: undefined, last: null };
-    if (!e2eGreenOnSha && reason.trim()) {
-      input.fastGreenOnSha = (await api(`actions/workflows/${FAST_WF}/runs?head_sha=${sha}&status=success&per_page=1`)).total_count >= 1;
-      input.last = lastVerdict((await api(`actions/workflows/${E2E_WF}/runs?branch=main&status=completed&per_page=30`)).workflow_runs);
-    }
+    input = await readEvidence(sha, reason);
   } catch (e) {
     console.error(`PRODUCTION GATE: REFUSED — could not read GitHub (${e.message}); an unanswered question is not a pass`);
     process.exit(1);
