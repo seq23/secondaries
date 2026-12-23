@@ -40,3 +40,5 @@ jobs:
       - name: The production gate decides every case correctly, and five broken gates are caught
         run: npm run validate:gate
       - run: npm run test:middleware
+      - name: Public pages keep their search tags, icon, and the decision-support disclaimer on print and CSV
+        run: npm run test:site

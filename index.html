@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>West Peek Deal Intelligence</title>
+    <meta name="description" content="Scenario calculators for venture secondaries, primary rounds, follow-on decisions and fund math. Decision support, not investment advice." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/assets/wp-logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/wp-logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="West Peek Deal Intelligence" />
+    <meta property="og:title" content="West Peek Deal Intelligence" />
+    <meta property="og:description" content="Scenario calculators for venture secondaries, primary rounds, follow-on decisions and fund math. Decision support, not investment advice." />
+    <meta property="og:url" content="https://venturedeals.joinwestpeek.com/" />
+    <meta property="og:image" content="https://venturedeals.joinwestpeek.com/assets/wp-logo.png" />
+    <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://venturedeals.joinwestpeek.com/" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -155,11 +166,11 @@
               <div class="section-heading"><div><h2>Fee allocation splits</h2><p>How the cost burden is allocated across investor, sponsor, and client.</p></div></div>
               <div class="allocation-grid">
                 <div class="alloc-row alloc-head"><div>Fee bucket</div><div>Investor %</div><div>Sponsor %</div><div>Client %</div><div>Total</div></div>
-                <div class="alloc-row"><div>Upfront fee</div><input data-model="secondary" id="allocUpfrontInvestor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocUpfrontSponsor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocUpfrontClient" type="number" min="0" step="0.01" /><strong id="allocUpfrontStatus"></strong></div>
-                <div class="alloc-row"><div>Management fee</div><input data-model="secondary" id="allocMgmtInvestor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocMgmtSponsor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocMgmtClient" type="number" min="0" step="0.01" /><strong id="allocMgmtStatus"></strong></div>
-                <div class="alloc-row"><div>Carry</div><input data-model="secondary" id="allocCarryInvestor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocCarrySponsor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocCarryClient" type="number" min="0" step="0.01" /><strong id="allocCarryStatus"></strong></div>
-                <div class="alloc-row"><div>Legal</div><input data-model="secondary" id="allocLegalInvestor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocLegalSponsor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocLegalClient" type="number" min="0" step="0.01" /><strong id="allocLegalStatus"></strong></div>
-                <div class="alloc-row"><div>Ongoing admin / audit / tax</div><input data-model="secondary" id="allocOngoingInvestor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocOngoingSponsor" type="number" min="0" step="0.01" /><input data-model="secondary" id="allocOngoingClient" type="number" min="0" step="0.01" /><strong id="allocOngoingStatus"></strong></div>
+                <div class="alloc-row"><div>Upfront fee</div><input aria-label="Upfront fee - Investor share (%)" data-model="secondary" id="allocUpfrontInvestor" type="number" min="0" step="0.01" /><input aria-label="Upfront fee - Sponsor share (%)" data-model="secondary" id="allocUpfrontSponsor" type="number" min="0" step="0.01" /><input aria-label="Upfront fee - Client share (%)" data-model="secondary" id="allocUpfrontClient" type="number" min="0" step="0.01" /><strong id="allocUpfrontStatus"></strong></div>
+                <div class="alloc-row"><div>Management fee</div><input aria-label="Management fee - Investor share (%)" data-model="secondary" id="allocMgmtInvestor" type="number" min="0" step="0.01" /><input aria-label="Management fee - Sponsor share (%)" data-model="secondary" id="allocMgmtSponsor" type="number" min="0" step="0.01" /><input aria-label="Management fee - Client share (%)" data-model="secondary" id="allocMgmtClient" type="number" min="0" step="0.01" /><strong id="allocMgmtStatus"></strong></div>
+                <div class="alloc-row"><div>Carry</div><input aria-label="Carry - Investor share (%)" data-model="secondary" id="allocCarryInvestor" type="number" min="0" step="0.01" /><input aria-label="Carry - Sponsor share (%)" data-model="secondary" id="allocCarrySponsor" type="number" min="0" step="0.01" /><input aria-label="Carry - Client share (%)" data-model="secondary" id="allocCarryClient" type="number" min="0" step="0.01" /><strong id="allocCarryStatus"></strong></div>
+                <div class="alloc-row"><div>Legal</div><input aria-label="Legal - Investor share (%)" data-model="secondary" id="allocLegalInvestor" type="number" min="0" step="0.01" /><input aria-label="Legal - Sponsor share (%)" data-model="secondary" id="allocLegalSponsor" type="number" min="0" step="0.01" /><input aria-label="Legal - Client share (%)" data-model="secondary" id="allocLegalClient" type="number" min="0" step="0.01" /><strong id="allocLegalStatus"></strong></div>
+                <div class="alloc-row"><div>Ongoing admin / audit / tax</div><input aria-label="Ongoing admin / audit / tax - Investor share (%)" data-model="secondary" id="allocOngoingInvestor" type="number" min="0" step="0.01" /><input aria-label="Ongoing admin / audit / tax - Sponsor share (%)" data-model="secondary" id="allocOngoingSponsor" type="number" min="0" step="0.01" /><input aria-label="Ongoing admin / audit / tax - Client share (%)" data-model="secondary" id="allocOngoingClient" type="number" min="0" step="0.01" /><strong id="allocOngoingStatus"></strong></div>
               </div>
             </section>
 
@@ -261,6 +272,8 @@
           </div>
         </section>
       </main>
+
+      <p class="print-only print-disclaimer" id="printDisclaimer">For scenario analysis and internal decision support. Not legal, tax, accounting, or investment advice.</p>
 
       <footer class="site-footer no-print">
         <div><strong>West Peek Deal Intelligence</strong><span>Secondaries · Primary Deals · Follow-On Decisions · Fund Math</span></div>
