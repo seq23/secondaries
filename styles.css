@@ -140,7 +140,7 @@ td:last-child, th:last-child { text-align: right; }
   .hero-copy { font-size: 1.05rem; }
   .hero-utility { padding: 18px; }
   .hero-actions { grid-template-columns: 1fr 1fr; }
-  .grid, .form-grid, .comparison-grid { grid-template-columns: 1fr; }
+  .grid, .form-grid, .comparison-grid { grid-template-columns: minmax(0, 1fr); }
   .span-2, .span-3 { grid-column: span 1; }
   .card { padding: 18px; border-radius: 15px; }
   .section-heading { display: grid; gap: 10px; }
