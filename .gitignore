@@ -4,3 +4,9 @@ test-results/
 
 # Wrangler local cache
 .wrangler/
+
+# local key files (never commit; the example stays)
+.env
+.env.*
+!.env.example
+*.local.env
