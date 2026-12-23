@@ -5,9 +5,10 @@
   "description": "Static venture deal math dashboards.",
   "scripts": {
     "lint": "node --check app.js",
-    "test": "npm run lint && npm run test:middleware && npm run test:playwright",
+    "test": "npm run lint && npm run test:middleware && npm run test:site && npm run test:playwright",
     "test:playwright": "node scripts/playwright_preflight.mjs && playwright test",
     "test:middleware": "node tests/middleware.check.mjs",
+    "test:site": "node tests/site-walk.check.mjs",
     "validate:workflows": "node scripts/validate_workflows.mjs && node scripts/validate_workflows.mjs --self-test",
     "validate:gate": "node scripts/production_gate.mjs --self-test"
   },

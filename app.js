@@ -790,9 +790,20 @@ function recalculateAll() {
   recalculateFund();
 }
 
+const EXPORT_DISCLAIMER = 'For scenario analysis and internal decision support. Not legal, tax, accounting, or investment advice.';
+
+// A cell that starts with = + - @ (or a tab/CR) is run as a formula by Excel and Sheets.
+// Real numbers such as -5 or -1,200 stay as they are; any other text gets a leading apostrophe.
+function csvSafe(cell) {
+  const text = String(cell ?? '');
+  if (!/^[=+\-@\t\r]/.test(text)) return text;
+  if (Number.isFinite(Number(text.replace(/[$,%\s]/g, '')))) return text;
+  return `'${text}`;
+}
+
 function exportCsvForDashboard(dashboard) {
   if (dashboard === 'instructions') return;
-  const rows = [['Dashboard', DASHBOARD_TITLES[dashboard]], ['Exported at', new Date().toISOString()], [], ['Inputs']];
+  const rows = [['Dashboard', DASHBOARD_TITLES[dashboard]], ['Exported at', new Date().toISOString()], ['Notice', EXPORT_DISCLAIMER], [], ['Inputs']];
   const values = collectDashboard(dashboard);
   Object.entries(values).forEach(([key, value]) => {
     if (key === 'cashFlows') return;
@@ -817,7 +828,7 @@ function exportCsvForDashboard(dashboard) {
     Array.from(document.querySelectorAll('#fMemoBody tr')).forEach((tr) => rows.push(Array.from(tr.children).map((td) => td.textContent)));
   }
   const csv = rows.map((row) => row.map((cell) => {
-    const textValue = String(cell ?? '');
+    const textValue = csvSafe(cell);
     return /[",\n]/.test(textValue) ? `"${textValue.replaceAll('"', '""')}"` : textValue;
   }).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
