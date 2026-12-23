@@ -85,9 +85,9 @@ input:hover, select:hover { border-color: #bfb3a5; }
 .alloc-row { display: grid; grid-template-columns: 1.45fr repeat(3,minmax(0,1fr)) 120px; gap: 9px; align-items: center; padding: 6px 0; }
 .alloc-head { color: var(--black); text-transform: uppercase; letter-spacing: .08em; font-size: .74rem; font-weight: 900; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .alloc-row strong { text-align: right; }
-.metric-stack { display: grid; gap: 10px; }
+.metric-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .metric { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 14px; border-radius: 11px; background: var(--cream); border: 1px solid var(--line); }
-.metric strong { text-align: right; font-size: 1.02rem; }
+.metric strong { text-align: right; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
 .metric.big { min-height: 92px; background: var(--black); border-color: var(--black); color: var(--white); }
 .metric.big span { color: rgba(255,255,255,.62); }
 .metric.big strong { font-family: Georgia, 'Times New Roman', serif; font-size: 1.65rem; }
