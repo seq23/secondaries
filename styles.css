@@ -130,7 +130,7 @@ td:last-child, th:last-child { text-align: right; }
 }
 @media (max-width: 780px) {
   .app-shell { padding: 0 16px 16px; }
-  .site-header { position: relative; margin: 0 -16px; padding: 14px 16px 0; display: grid; gap: 8px; }
+  .site-header { position: relative; margin: 0 -16px; padding: 14px 16px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .brand-lockup img { width: 74px; height: 46px; }
   .page-nav { width: 100%; gap: 22px; }
   .nav-link { min-height: 46px; padding: 12px 0 10px; }

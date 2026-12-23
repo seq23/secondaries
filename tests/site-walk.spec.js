@@ -34,7 +34,10 @@ for (const width of [320, 390]) {
     for (const tab of TABS) {
       await page.click(`[data-tab="${tab}"]`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow, `${tab} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
+      const culprits = overflow > 0 ? await page.evaluate((w) => [...document.querySelectorAll('body *')]
+        .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().right > w + 1)
+        .slice(0, 4).map((e) => `${e.tagName}.${e.className}`), width) : [];
+      expect(overflow, `${tab} overflows by ${overflow}px: ${culprits.join(' | ')}`).toBeLessThanOrEqual(0);
     }
   });
 }
