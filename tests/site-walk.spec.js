@@ -35,8 +35,9 @@ for (const width of [320, 390]) {
       await page.click(`[data-tab="${tab}"]`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       const culprits = overflow > 0 ? await page.evaluate((w) => [...document.querySelectorAll('body *')]
-        .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().right > w + 1)
-        .slice(0, 4).map((e) => `${e.tagName}.${e.className}`), width) : [];
+        .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().right > w
+          && !(e.parentElement && e.parentElement.closest('.table-wrap, .page-nav')))
+        .slice(0, 6).map((e) => `${e.tagName}#${e.id}.${e.className}@${Math.round(e.getBoundingClientRect().right)}`), width) : [];
       expect(overflow, `${tab} overflows by ${overflow}px: ${culprits.join(' | ')}`).toBeLessThanOrEqual(0);
     }
   });
