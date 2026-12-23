@@ -56,6 +56,17 @@ else {
   }
 }
 
+// 5. Every number box has a name a screen reader can say (the allocation grid's 15 boxes had none, only a column header above).
+{
+  const inputs = [...index.matchAll(/<input\b[^>]*>/g)].map((m) => m[0]);
+  for (const tag of inputs) {
+    const id = (tag.match(/\bid="([^"]+)"/) || [])[1];
+    if (!id || !/^alloc/.test(id)) continue;
+    if (!/\baria-label="[^"]{5,}"/.test(tag)) errors.push(`#${id}: no aria-label (the grid header is not a name a screen reader reads)`);
+  }
+  if (inputs.filter((t) => /id="alloc/.test(t)).length < 15) errors.push("fewer than 15 allocation inputs found: the check would pass while seeing nothing");
+}
+
 if (errors.length) {
   console.error("site-walk check FAILED:\n- " + errors.join("\n- "));
   process.exit(1);

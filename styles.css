@@ -148,6 +148,7 @@ td:last-child, th:last-child { text-align: right; }
   .alloc-row { grid-template-columns: 1fr; }
   label, th, td { font-size: .96rem; }
   input, select { min-height: 48px; }
+  button { min-height: 44px; }
   .table-wrap::after { content: "Swipe horizontally to view all columns →"; display: block; padding-top: 10px; color: var(--muted); font-size: .86rem; font-weight: 800; }
   th:first-child, td:first-child { position: sticky; left: 0; z-index: 2; }
   td:first-child { background: var(--white); box-shadow: 1px 0 0 var(--line); }
